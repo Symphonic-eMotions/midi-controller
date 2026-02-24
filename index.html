@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDI CC Sender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <h1>MIDI CC Sender</h1>
+            <div class="header-controls">
+                <div class="control-group">
+                    <label for="midi-output">MIDI Output</label>
+                    <select id="midi-output">
+                        <option value="">Select MIDI Output...</option>
+                    </select>
+                </div>
+                <div class="control-group channel-group">
+                    <label for="midi-channel">Channel (1-16)</label>
+                    <input type="number" id="midi-channel" min="1" max="16" value="1">
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="controls-panel glass-panel">
+                <h2>Add New Controls</h2>
+                <div class="add-controls">
+                    <div class="knob-input-wrapper">
+                        <label for="pc-number">PC Number (0-127)</label>
+                        <input type="number" id="pc-number" min="0" max="127" value="1">
+                    </div>
+                    <button id="btn-add-pc" class="btn-primary">Add PC Button</button>
+
+                    <div class="knob-input-wrapper" style="margin-left: 1rem;">
+                        <label for="cc-number">CC Number (0-127)</label>
+                        <input type="number" id="cc-number" min="0" max="127" value="74">
+                    </div>
+                    <button id="btn-add-knob" class="btn-primary">Add CC Knob</button>
+
+                    <button id="btn-demo-synth" class="btn-secondary" style="margin-left:auto;">Toggle Test
+                        Synth</button>
+                </div>
+            </div>
+
+            <div id="pc-grid" class="pc-grid">
+                <!-- Dynamic PC buttons will be appended here -->
+            </div>
+
+            <div id="knobs-grid" class="knobs-grid">
+                <!-- Dynamic knobs will be appended here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Minimal internal JS just for starting the app -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
